@@ -1,0 +1,22 @@
+{
+  "id": "nomad-09-rv-companion",
+  "cardId": "rv",
+  "name": "NOMAD-09 房车陪伴",
+  "genre": "video-loop-2d",
+  "status": "reference",
+  "summary": "8 舱室高科技房车陪伴卡：全屏 2D 动态视频循环 + 惯性拖屏 + 前景遮罩，OC 在舱室间活动，可与营地卡串门。",
+  "demo": "https://nomad-warm-rv.pages.dev/",
+  "card": {
+    "zones": [
+      "rv01_cockpit",
+      "rv02_kitchen",
+      "rv03_desk",
+      "rv04_bedroom",
+      "rv05_shower",
+      "rv06_storage",
+      "rv07_airlock",
+      "rv08_lounge"
+    ],
+    "repo": "https://github.com/luaproxy1993/nomad-warm-rv"
+  }
+}

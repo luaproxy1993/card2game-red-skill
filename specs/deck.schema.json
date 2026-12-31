@@ -1,0 +1,335 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/luaproxy1993/card2game-red-skill/specs/deck.schema.json",
+  "title": "DokiDeck 卡组清单 / Deck composition manifest",
+  "description": "把 2 张以上独立可玩的卡牌（Card）串联成一个卡组（Deck）的清单。参考实现：doki-deck-nomad-camp（NOMAD-09 暖光房车 ↔ 雨夜营地）。",
+  "type": "object",
+  "required": [
+    "schema",
+    "id",
+    "title",
+    "cards",
+    "portals",
+    "sharedState"
+  ],
+  "properties": {
+    "schema": {
+      "const": "dokideck/1"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{1,48}$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "version": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "startCard": {
+      "type": "string",
+      "description": "首次进入时激活的卡牌 id，默认 cards[0].id"
+    },
+    "cards": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "genre",
+          "source"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9_-]{0,40}$"
+          },
+          "title": {
+            "type": "string"
+          },
+          "template": {
+            "type": "string",
+            "description": "templates/cards/ 下的卡牌机制范例 id"
+          },
+          "genre": {
+            "enum": [
+              "text-rpg",
+              "video-loop-2d",
+              "realtime-3d",
+              "arcade",
+              "point-and-click",
+              "digital-human",
+              "other"
+            ]
+          },
+          "source": {
+            "type": "object",
+            "description": "卡牌来源：在线短链、仓库或本地目录，至少填一项",
+            "properties": {
+              "playUrl": {
+                "type": "string"
+              },
+              "repo": {
+                "type": "string"
+              },
+              "path": {
+                "type": "string"
+              },
+              "gameId": {
+                "type": "string"
+              }
+            }
+          },
+          "lifecycle": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "mount",
+                "resume",
+                "pause",
+                "unmount"
+              ]
+            },
+            "description": "薄宿主插座；至少 mount / resume / pause"
+          },
+          "standalone": {
+            "type": "boolean",
+            "description": "拔掉宿主后仍可独立游玩，必须为 true"
+          },
+          "lazyLoad": {
+            "type": "boolean",
+            "description": "首次切入时才加载重资产"
+          },
+          "zones": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "name"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "portals": {
+      "type": "array",
+      "minItems": 1,
+      "description": "跨卡传送点。双向串联需要两个方向都有入口。",
+      "items": {
+        "type": "object",
+        "required": [
+          "from",
+          "to"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "from": {
+            "$ref": "#/$defs/endpoint"
+          },
+          "to": {
+            "$ref": "#/$defs/endpoint"
+          },
+          "trigger": {
+            "type": "string",
+            "description": "触发方式，如 底部按钮 / 推门 / 点击停泊的房车 / 地图节点"
+          },
+          "label": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "characters": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "homeCard": {
+            "type": "string"
+          },
+          "avatar": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "sharedState": {
+      "type": "object",
+      "required": [
+        "npcLocations",
+        "resources",
+        "recentEvents"
+      ],
+      "description": "共享账本 deckLedger：卡间唯一状态总线，保证实体守恒。",
+      "properties": {
+        "version": {
+          "type": "integer"
+        },
+        "storageKey": {
+          "type": "string"
+        },
+        "activeCard": {
+          "type": "string"
+        },
+        "npcLocations": {
+          "type": "object",
+          "description": "角色 id -> 当前所在卡与区域。同一角色同一时刻只能在一张卡。",
+          "additionalProperties": {
+            "type": "object",
+            "required": [
+              "card",
+              "roomOrZone"
+            ],
+            "properties": {
+              "card": {
+                "type": "string"
+              },
+              "roomOrZone": {
+                "type": "string"
+              },
+              "activity": {
+                "type": "string"
+              },
+              "bubble": {
+                "type": "string"
+              },
+              "since": {
+                "type": "number"
+              }
+            }
+          }
+        },
+        "resources": {
+          "type": "object",
+          "description": "共享物资，如 food / coffee / catMood / radioStation"
+        },
+        "recentEvents": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "text"
+            ],
+            "properties": {
+              "ts": {
+                "type": "number"
+              },
+              "text": {
+                "type": "string"
+              },
+              "card": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "capabilities": {
+      "type": "object",
+      "description": "按需勾选的跨卡插件",
+      "properties": {
+        "ledger": {
+          "type": "boolean"
+        },
+        "map": {
+          "type": "boolean"
+        },
+        "audio": {
+          "type": "boolean"
+        },
+        "spatialGate": {
+          "type": "boolean"
+        },
+        "aiBridge": {
+          "type": "boolean"
+        }
+      }
+    },
+    "audio": {
+      "type": "object",
+      "properties": {
+        "continuous": {
+          "type": "boolean",
+          "description": "切卡时 BGM / 环境声不断流"
+        },
+        "owner": {
+          "const": "host"
+        },
+        "tracks": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "perCardFilter": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "crossfadeSec": {
+          "type": "number"
+        }
+      }
+    },
+    "rules": {
+      "type": "object",
+      "properties": {
+        "portraitTopHud": {
+          "type": "boolean",
+          "description": "竖屏顶部是否有常驻 HUD，必须为 false"
+        },
+        "controlsDock": {
+          "enum": [
+            "bottom"
+          ]
+        }
+      }
+    }
+  },
+  "$defs": {
+    "endpoint": {
+      "type": "object",
+      "required": [
+        "card"
+      ],
+      "properties": {
+        "card": {
+          "type": "string"
+        },
+        "zone": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

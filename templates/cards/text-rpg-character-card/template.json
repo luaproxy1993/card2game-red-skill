@@ -1,0 +1,24 @@
+{
+  "id": "text-rpg-character-card",
+  "cardId": "text-rpg",
+  "name": "文字 RPG / 角色卡",
+  "genre": "text-rpg",
+  "status": "stable",
+  "summary": "Card2Game 默认卡：把文游指令、.docx、SillyTavern 角色卡编译成带数值、时间、结局、三幕开场漫画和逐地点动态场景的 AI 导演文字游戏。",
+  "demo": "https://card2game.pages.dev/?g=j2d9sehb",
+  "card": {
+    "shellMode": "theater",
+    "requiredFields": [
+      "title",
+      "characterName",
+      "locations",
+      "stats",
+      "timeLabel",
+      "endings",
+      "choices",
+      "comicIntro",
+      "persistentState",
+      "styleGuide"
+    ]
+  }
+}

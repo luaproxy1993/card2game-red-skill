@@ -1,0 +1,7 @@
+node_modules/
+card2game-out/
+dist-skill/
+*.log
+.env
+.env.*
+publish.json

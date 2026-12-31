@@ -1,0 +1,246 @@
+{
+  "schema": "dokideck/1",
+  "id": "nomad-rainy-camp",
+  "title": "房车露营模拟器",
+  "version": "1.0.0",
+  "description": "首套标杆双卡：NOMAD-09 暖光高科技房车（2D 动态视频循环）↔ 雨夜营地（3D Three.js 实时野奢庄园）。线上版 https://doki-deck-nomad-camp.pages.dev",
+  "startCard": "rv",
+  "cards": [
+    {
+      "id": "rv",
+      "title": "NOMAD-09 · 暖光高科技房车",
+      "template": "nomad-09-rv-companion",
+      "genre": "video-loop-2d",
+      "source": {
+        "playUrl": "https://nomad-warm-rv.pages.dev/",
+        "repo": "https://github.com/luaproxy1993/nomad-warm-rv"
+      },
+      "lifecycle": [
+        "mount",
+        "resume",
+        "pause"
+      ],
+      "standalone": true,
+      "lazyLoad": false,
+      "zones": [
+        {
+          "id": "rv01_cockpit",
+          "name": "驾驶舱"
+        },
+        {
+          "id": "rv02_kitchen",
+          "name": "小厨房"
+        },
+        {
+          "id": "rv03_desk",
+          "name": "双屏工位"
+        },
+        {
+          "id": "rv04_bedroom",
+          "name": "卧室"
+        },
+        {
+          "id": "rv05_shower",
+          "name": "淋浴间"
+        },
+        {
+          "id": "rv06_storage",
+          "name": "储物舱"
+        },
+        {
+          "id": "rv07_airlock",
+          "name": "玄关"
+        },
+        {
+          "id": "rv08_lounge",
+          "name": "观景卡座"
+        }
+      ]
+    },
+    {
+      "id": "camp",
+      "title": "雨夜营地 · 多 OC 露营",
+      "template": "rainy-camp-multi-oc",
+      "genre": "realtime-3d",
+      "source": {
+        "playUrl": "https://doki-rainy-camp.pages.dev/",
+        "repo": "https://github.com/luaproxy1993/doki-rainy-camp"
+      },
+      "lifecycle": [
+        "mount",
+        "resume",
+        "pause"
+      ],
+      "standalone": true,
+      "lazyLoad": true,
+      "zones": [
+        {
+          "id": "tipi_front",
+          "name": "尖顶主帐门口"
+        },
+        {
+          "id": "bar_lounge",
+          "name": "原木吧台"
+        },
+        {
+          "id": "safari_deck",
+          "name": "野奢露台"
+        },
+        {
+          "id": "rv_lawn",
+          "name": "停泊房车的草坪"
+        }
+      ]
+    }
+  ],
+  "portals": [
+    {
+      "id": "rv-to-camp-door",
+      "from": {
+        "card": "rv",
+        "zone": "rv07_airlock"
+      },
+      "to": {
+        "card": "camp",
+        "zone": "rv_lawn"
+      },
+      "trigger": "房车玄关推门",
+      "label": "下车去营地"
+    },
+    {
+      "id": "camp-to-rv-parked",
+      "from": {
+        "card": "camp",
+        "zone": "rv_lawn"
+      },
+      "to": {
+        "card": "rv",
+        "zone": "rv07_airlock"
+      },
+      "trigger": "点击草坪上停泊的房车",
+      "label": "回到房车"
+    },
+    {
+      "id": "rv-to-camp-button",
+      "from": {
+        "card": "rv"
+      },
+      "to": {
+        "card": "camp"
+      },
+      "trigger": "底部按钮",
+      "label": "去营地"
+    },
+    {
+      "id": "camp-to-rv-button",
+      "from": {
+        "card": "camp"
+      },
+      "to": {
+        "card": "rv"
+      },
+      "trigger": "底部按钮",
+      "label": "去房车"
+    },
+    {
+      "id": "map-jump",
+      "from": {
+        "card": "rv"
+      },
+      "to": {
+        "card": "camp"
+      },
+      "trigger": "实时定位地图节点 / 角色头像",
+      "label": "地图直达"
+    }
+  ],
+  "characters": [
+    {
+      "id": "ache",
+      "name": "阿澈",
+      "homeCard": "rv"
+    },
+    {
+      "id": "linxi",
+      "name": "林汐",
+      "homeCard": "rv"
+    },
+    {
+      "id": "zhou",
+      "name": "老周",
+      "homeCard": "camp"
+    },
+    {
+      "id": "xiaoman",
+      "name": "小满",
+      "homeCard": "camp"
+    }
+  ],
+  "sharedState": {
+    "version": 1,
+    "storageKey": "dokideck:nomad-rainy-camp:ledger",
+    "activeCard": "rv",
+    "npcLocations": {
+      "ache": {
+        "card": "rv",
+        "roomOrZone": "rv02_kitchen",
+        "activity": "在小厨房偷吃自热小火锅",
+        "bubble": "这盒番茄牛腩自热锅也太香了，我就炫一盒哈"
+      },
+      "linxi": {
+        "card": "rv",
+        "roomOrZone": "rv08_lounge",
+        "activity": "在观景卡座窝着听雨放空",
+        "bubble": "车尾落地窗看松林下雨，比演播室舒服多了"
+      },
+      "zhou": {
+        "card": "camp",
+        "roomOrZone": "bar_lounge",
+        "activity": "在原木吧台煮陈皮普洱"
+      },
+      "xiaoman": {
+        "card": "camp",
+        "roomOrZone": "tipi_front",
+        "activity": "在尖顶主帐门口拍胶片"
+      }
+    },
+    "resources": {
+      "food": 4,
+      "coffee": 6,
+      "catMood": 84,
+      "radioStation": "FM 94.7 雨夜松林"
+    },
+    "recentEvents": [
+      {
+        "text": "阿澈溜进房车小厨房炫了一盒自热小火锅（自热餐盒剩 4 份）",
+        "card": "rv"
+      }
+    ]
+  },
+  "capabilities": {
+    "ledger": true,
+    "map": true,
+    "audio": true,
+    "spatialGate": true,
+    "aiBridge": true
+  },
+  "audio": {
+    "continuous": true,
+    "owner": "host",
+    "tracks": [
+      "lofi_cold_rainy.mp3",
+      "lofi_short_walk.mp3",
+      "lofi_friends_forever.mp3",
+      "lofi_just_a_dream.mp3"
+    ],
+    "perCardFilter": {
+      "rv": "lowpass 偏闷暖（车内）",
+      "camp": "室外通透 + 雨声 + 篝火"
+    },
+    "crossfadeSec": 0.35
+  },
+  "rules": {
+    "portraitTopHud": false,
+    "controlsDock": "bottom"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "id": "rainy-camp-multi-oc",
+  "cardId": "camp",
+  "name": "雨夜营地 · 多 OC",
+  "genre": "realtime-3d",
+  "status": "reference",
+  "summary": "3D 雨夜野奢营地陪伴卡：Three.js 实时场景，多位 OC 纸片立绘在营地区域活动，支持把 OC 放进营地、与房车卡互相串门。",
+  "demo": "https://doki-rainy-camp.pages.dev/",
+  "card": {
+    "zones": [
+      "tipi_front",
+      "bar_lounge",
+      "safari_deck",
+      "rv_lawn"
+    ],
+    "repo": "https://github.com/luaproxy1993/doki-rainy-camp"
+  }
+}
