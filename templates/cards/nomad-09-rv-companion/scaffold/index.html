@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>暖光房车 · 2D 动态循环陪伴（Card2Game 范例）</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="stage">
+  <div id="panorama">
+    <video id="video-a" class="loop" muted loop playsinline></video>
+    <video id="video-b" class="loop" muted loop playsinline></video>
+    <canvas id="painted" class="loop"></canvas>
+    <img id="foreground-mask" alt="" hidden>
+    <div id="visitor" hidden><div class="visitor-figure"></div><div class="visitor-bubble"></div></div>
+    <div id="hotspots"></div>
+  </div>
+  <div id="room-name"></div>
+  <div id="dialogue" hidden><b id="dialogue-speaker"></b><span id="dialogue-text"></span></div>
+  <nav id="dock">
+    <button id="btn-prev" type="button" aria-label="上一个舱室">‹</button>
+    <div id="rooms"></div>
+    <button id="btn-next" type="button" aria-label="下一个舱室">›</button>
+    <button id="btn-rotate" type="button">横屏</button>
+    <button id="btn-portal" type="button" hidden>推门去营地</button>
+  </nav>
+</div>
+<script src="./card-adapter.js"></script>
+<script src="./rv.js"></script>
+</body>
+</html>

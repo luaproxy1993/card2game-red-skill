@@ -1,0 +1,79 @@
+{
+  "schema": "dokideck-card/1",
+  "id": "isle",
+  "title": "雾中孤岛",
+  "template": "3dgs-oil-painting-world",
+  "genre": "realtime-3d",
+  "entry": "index.html",
+  "runtime": "three.js r174 + WebGL2 (vendored)",
+  "lifecycle": [
+    "mount",
+    "resume",
+    "pause"
+  ],
+  "standalone": true,
+  "lazyLoad": true,
+  "zones": [
+    {
+      "id": "classic",
+      "name": "经典构图"
+    },
+    {
+      "id": "boat",
+      "name": "渡船"
+    },
+    {
+      "id": "landing",
+      "name": "登岛石阶"
+    },
+    {
+      "id": "cypress",
+      "name": "柏树林"
+    },
+    {
+      "id": "back",
+      "name": "岛背悬崖"
+    },
+    {
+      "id": "aerial",
+      "name": "空中鸟瞰"
+    }
+  ],
+  "portals": [],
+  "ledger": {
+    "writes": [
+      "recentEvents"
+    ],
+    "reads": []
+  },
+  "deckCard": {
+    "id": "isle",
+    "title": "雾中孤岛",
+    "template": "3dgs-oil-painting-world",
+    "genre": "realtime-3d",
+    "source": {
+      "path": "."
+    },
+    "lifecycle": [
+      "mount",
+      "resume",
+      "pause"
+    ],
+    "standalone": true,
+    "lazyLoad": true,
+    "zones": [
+      {
+        "id": "classic",
+        "name": "经典构图"
+      },
+      {
+        "id": "boat",
+        "name": "渡船"
+      },
+      {
+        "id": "cypress",
+        "name": "柏树林"
+      }
+    ]
+  }
+}

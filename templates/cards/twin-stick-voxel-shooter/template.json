@@ -1,0 +1,38 @@
+{
+  "id": "twin-stick-voxel-shooter",
+  "cardId": "shooter",
+  "name": "双摇杆体素射击",
+  "genre": "arcade",
+  "status": "starter",
+  "summary": "Three.js 微体素斜俯视双摇杆射击卡：电脑 WASD + 鼠标瞄准射击，手机左右半屏浮动双摇杆；波次推进、多种敌人 AI、救援目标、受击顿帧、粒子、震屏与合成音效，结算时把战利品写进卡组共享账本。",
+  "demo": "https://luaproxy1993.github.io/zamn-voxel-90s/",
+  "demoTitle": "邻居快跑！僵尸来了",
+  "repo": "https://github.com/luaproxy1993/zamn-voxel-90s",
+  "scaffold": {
+    "entry": "index.html",
+    "files": [
+      "index.html",
+      "style.css",
+      "game.js",
+      "card.manifest.json",
+      "vendor/three.module.min.js",
+      "vendor/three.core.min.js"
+    ],
+    "run": "python3 -m http.server 8000  然后打开 http://localhost:8000"
+  },
+  "card": {
+    "zones": [
+      "arena"
+    ],
+    "lifecycle": [
+      "mount",
+      "resume",
+      "pause"
+    ],
+    "ledgerWrites": [
+      "resources.arcadeTickets",
+      "resources.rescuedNeighbors",
+      "recentEvents"
+    ]
+  }
+}

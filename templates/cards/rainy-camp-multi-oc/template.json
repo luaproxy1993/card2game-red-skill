@@ -14,5 +14,21 @@
       "rv_lawn"
     ],
     "repo": "https://github.com/luaproxy1993/doki-rainy-camp"
+  },
+  "demoTitle": "把 OC 们放进营地！",
+  "deckDemo": "https://doki-deck-nomad-camp.pages.dev/",
+  "deckDemoTitle": "雨夜房车与营地（双卡卡组）",
+  "scaffold": {
+    "entry": "index.html",
+    "files": [
+      "index.html",
+      "style.css",
+      "camp.js",
+      "card-adapter.js",
+      "card.manifest.json",
+      "vendor/three.module.min.js",
+      "vendor/three.core.min.js"
+    ],
+    "run": "python3 -m http.server 8000  然后打开 http://localhost:8000"
   }
 }

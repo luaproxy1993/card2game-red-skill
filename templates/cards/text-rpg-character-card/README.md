@@ -24,3 +24,11 @@ card2game validate cards/my-text-rpg --source 我的文游.docx
 
 ## 质量门禁
 见 SKILL.md「硬性质量门禁」。`card2game validate` 必须通过。
+
+## 可运行脚手架（v0.2.0）
+
+```bash
+card2game templates scaffold text-rpg-character-card cards/my-text-rpg
+```
+
+脚手架里有一张可离线直接玩的迷你文字 RPG「雨夜驿站」，用来看清数值、时间推进、选项代价和多结局的结构。要还原自己的文游指令、`.docx` 或角色卡，请用 `card2game build`，它会生成带三幕开场漫画、逐地点场景图和动态循环的完整卡牌。

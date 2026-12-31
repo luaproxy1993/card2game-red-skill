@@ -1,0 +1,42 @@
+{
+  "id": "3dgs-oil-painting-world",
+  "cardId": "isle",
+  "name": "3DGS 油画空间",
+  "genre": "realtime-3d",
+  "status": "starter",
+  "summary": "Three.js + WebGL2 油画笔触 3D 空间卡：可加载 3D 高斯泼溅 .splat / .ply，没有资产时用程序生成的分层笔触孤岛；乘舟导览 + 自由环绕 + 视角预设，金色呼吸光点热点讲岛上故事并配合成音，雾、浮尘与水面波光。",
+  "demo": "https://luaproxy1993.github.io/isle-of-the-dead-3dgs/",
+  "demoTitle": "死亡岛 1883",
+  "repo": "https://github.com/luaproxy1993/isle-of-the-dead-3dgs",
+  "scaffold": {
+    "entry": "index.html",
+    "files": [
+      "index.html",
+      "style.css",
+      "world.js",
+      "world.config.json",
+      "card.manifest.json",
+      "vendor/three.module.min.js",
+      "vendor/three.core.min.js"
+    ],
+    "run": "python3 -m http.server 8000  然后打开 http://localhost:8000"
+  },
+  "card": {
+    "zones": [
+      "classic",
+      "boat",
+      "landing",
+      "cypress",
+      "back",
+      "aerial"
+    ],
+    "lifecycle": [
+      "mount",
+      "resume",
+      "pause"
+    ],
+    "ledgerWrites": [
+      "recentEvents"
+    ]
+  }
+}

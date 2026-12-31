@@ -29,7 +29,7 @@ https://github.com/luaproxy1993/card2game-red-skill
 
 ## 新增卡牌机制范例
 
-在 `templates/cards/<新id>/` 新建 `template.json`（含 `id` `name` `genre` `summary` `status`）和 `README.md`。`card2game templates` 会自动列出。
+在 `templates/cards/<新id>/` 新建 `template.json`（含 `id` `name` `genre` `summary` `status`）和 `README.md` 或 `GUIDE.md`，可选 `scaffold/` 目录存放可运行脚手架。`card2game templates` 会自动列出；`templates scaffold` 会把 `scaffold/` 放到输出根目录，并按需附上 `templates/shared/` 的适配器和 `templates/vendor/` 的 Three.js。
 
 ## 新增卡组规则
 

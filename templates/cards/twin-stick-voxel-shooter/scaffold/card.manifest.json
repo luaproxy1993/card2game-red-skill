@@ -1,0 +1,53 @@
+{
+  "schema": "dokideck-card/1",
+  "id": "shooter",
+  "title": "街区守卫",
+  "template": "twin-stick-voxel-shooter",
+  "genre": "arcade",
+  "entry": "index.html",
+  "runtime": "three.js r174 (vendored)",
+  "lifecycle": [
+    "mount",
+    "resume",
+    "pause"
+  ],
+  "standalone": true,
+  "lazyLoad": true,
+  "zones": [
+    {
+      "id": "arena",
+      "name": "街区"
+    }
+  ],
+  "portals": [],
+  "ledger": {
+    "writes": [
+      "resources.arcadeTickets",
+      "resources.rescuedNeighbors",
+      "recentEvents"
+    ],
+    "reads": []
+  },
+  "deckCard": {
+    "id": "shooter",
+    "title": "街区守卫",
+    "template": "twin-stick-voxel-shooter",
+    "genre": "arcade",
+    "source": {
+      "path": "."
+    },
+    "lifecycle": [
+      "mount",
+      "resume",
+      "pause"
+    ],
+    "standalone": true,
+    "lazyLoad": true,
+    "zones": [
+      {
+        "id": "arena",
+        "name": "街区"
+      }
+    ]
+  }
+}

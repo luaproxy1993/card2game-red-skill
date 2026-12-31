@@ -1,0 +1,40 @@
+{
+  "schema": "dokideck-card/1",
+  "id": "text-rpg",
+  "title": "雨夜驿站",
+  "template": "text-rpg-character-card",
+  "genre": "text-rpg",
+  "entry": "index.html",
+  "runtime": "原生 HTML",
+  "lifecycle": [
+    "mount",
+    "resume",
+    "pause"
+  ],
+  "standalone": true,
+  "lazyLoad": false,
+  "zones": [],
+  "portals": [],
+  "ledger": {
+    "writes": [
+      "recentEvents"
+    ],
+    "reads": []
+  },
+  "deckCard": {
+    "id": "text-rpg",
+    "title": "雨夜驿站",
+    "template": "text-rpg-character-card",
+    "genre": "text-rpg",
+    "source": {
+      "path": "."
+    },
+    "lifecycle": [
+      "mount",
+      "resume",
+      "pause"
+    ],
+    "standalone": true,
+    "lazyLoad": false
+  }
+}

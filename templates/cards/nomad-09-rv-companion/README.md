@@ -16,3 +16,19 @@
 - 生命周期：`mount / resume / pause`；pause 时暂停视频，resume 时续播，不重新加载。
 - 音频：不自己播放 BGM，交给卡组宿主，切卡不断流。
 - 读账本：显示从营地串门过来的角色；写账本：角色离开、消耗物资、换电台。
+
+## 可运行脚手架（v0.2.0）
+
+```bash
+card2game templates scaffold nomad-09-rv-companion cards/my-rv
+cd cards/my-rv && python3 -m http.server 8000
+```
+
+- 8 个舱室，底部舱室条切换；每个舱室的 `video` 字段留空时，用程序绘制的暖光雨夜动态画面代替，填入自己的 mp4 就换成真实的固定机位动态循环，切换时双 `<video>` 交叉淡入。
+- 横向拖屏带惯性，限制在当前舱室画面宽度内；「横屏」按钮可手动旋转画面。
+- 金色呼吸光圈热点：自热餐盒、咖啡机、橘猫、电台会读写共享账本 `resources`，对话是口语。
+- 玄关的舱门和底部「推门去营地」会发出跨卡传送请求（`rv07_airlock` → `rv_lawn`）。
+- 账本 `npcLocations` 里位于当前舱室的角色会以串门访客出现（实体守恒）。
+- `card-adapter.js` 提供共享账本与 `mount / resume / pause` 约定；`card.manifest.json` 里的 `deckCard` 可直接放进 deck.json。
+
+双卡串联成品：[房车露营模拟器 / 雨夜房车与营地](https://doki-deck-nomad-camp.pages.dev/)。

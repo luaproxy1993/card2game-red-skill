@@ -1,0 +1,92 @@
+{
+  "schema": "dokideck-card/1",
+  "id": "camp",
+  "title": "雨夜营地 · 多 OC",
+  "template": "rainy-camp-multi-oc",
+  "genre": "realtime-3d",
+  "entry": "index.html",
+  "runtime": "three.js r174 (vendored)",
+  "lifecycle": [
+    "mount",
+    "resume",
+    "pause"
+  ],
+  "standalone": true,
+  "lazyLoad": true,
+  "zones": [
+    {
+      "id": "tipi_front",
+      "name": "尖顶主帐"
+    },
+    {
+      "id": "bar_lounge",
+      "name": "原木吧台"
+    },
+    {
+      "id": "safari_deck",
+      "name": "狩猎帐"
+    },
+    {
+      "id": "rv_lawn",
+      "name": "房车草坪"
+    }
+  ],
+  "portals": [
+    {
+      "id": "camp-rv-lawn-to-rv",
+      "from": {
+        "card": "camp",
+        "zone": "rv_lawn"
+      },
+      "to": {
+        "card": "rv",
+        "zone": "rv07_airlock"
+      },
+      "trigger": "点击草坪上停泊的房车 / 底部「去房车」"
+    }
+  ],
+  "ledger": {
+    "writes": [
+      "recentEvents"
+    ],
+    "reads": [
+      "npcLocations",
+      "recentEvents"
+    ]
+  },
+  "deckCard": {
+    "id": "camp",
+    "title": "雨夜营地 · 多 OC",
+    "template": "rainy-camp-multi-oc",
+    "genre": "realtime-3d",
+    "source": {
+      "playUrl": "https://doki-rainy-camp.pages.dev/",
+      "path": "."
+    },
+    "lifecycle": [
+      "mount",
+      "resume",
+      "pause"
+    ],
+    "standalone": true,
+    "lazyLoad": true,
+    "zones": [
+      {
+        "id": "tipi_front",
+        "name": "尖顶主帐"
+      },
+      {
+        "id": "bar_lounge",
+        "name": "原木吧台"
+      },
+      {
+        "id": "safari_deck",
+        "name": "狩猎帐"
+      },
+      {
+        "id": "rv_lawn",
+        "name": "房车草坪"
+      }
+    ]
+  }
+}

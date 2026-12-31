@@ -1,0 +1,34 @@
+/* 双摇杆体素射击脚手架样式：竖屏优先，控制与状态都停靠底部 */
+:root { --ink: #0d0b14; --cream: #f6ecd6; --neon: #ff4f7b; --mint: #3ef0c8; --amber: #ffc857; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; height: 100%; background: #05040a; color: var(--cream); font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif; overflow: hidden; }
+#stage { position: fixed; inset: 0; touch-action: none; overflow: hidden; background: #05040a; }
+/* 桌面横屏时给一个 9:16 的街机框，和参考作品的 CRT 竖屏框一致 */
+@media (min-aspect-ratio: 1/1) and (pointer: fine) {
+  #stage { inset: 12px auto 12px 50%; height: calc(100% - 24px); aspect-ratio: 9 / 16; transform: translateX(-50%); border-radius: 18px; box-shadow: 0 0 0 6px #1b1824, 0 30px 80px rgba(0,0,0,.7); }
+}
+canvas#game { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+#hud { position: absolute; left: 0; right: 0; bottom: calc(10px + env(safe-area-inset-bottom)); display: flex; justify-content: center; pointer-events: none; z-index: 5; }
+.hud-row { pointer-events: auto; display: flex; align-items: center; gap: 10px; padding: 6px 10px; border-radius: 999px; background: rgba(13,11,20,.72); border: 1px solid rgba(246,236,214,.18); font-size: 13px; letter-spacing: .04em; backdrop-filter: blur(6px); }
+.hp { width: 84px; height: 9px; border-radius: 9px; background: rgba(255,255,255,.14); overflow: hidden; display: inline-block; }
+.hp i { display: block; height: 100%; width: 100%; background: linear-gradient(90deg, var(--neon), var(--amber)); transition: width .15s; }
+#hud button { border: 0; background: rgba(255,255,255,.08); color: var(--cream); width: 28px; height: 28px; border-radius: 50%; font-size: 12px; cursor: pointer; }
+
+.stick { position: absolute; width: 106px; height: 106px; margin: -53px 0 0 -53px; border-radius: 50%; border: 2px solid rgba(246,236,214,.35); background: radial-gradient(circle, rgba(13,11,20,.35), rgba(13,11,20,.1)); pointer-events: none; opacity: 0; transition: opacity .15s; z-index: 4; }
+.stick.on { opacity: 1; }
+.stick .knob { position: absolute; left: 50%; top: 50%; width: 46px; height: 46px; margin: -23px 0 0 -23px; border-radius: 50%; background: rgba(246,236,214,.55); box-shadow: 0 0 18px rgba(62,240,200,.35); }
+.stick.aim { border-color: rgba(255,79,123,.55); }
+.stick.aim .knob { background: rgba(255,79,123,.6); }
+.stick.firing { box-shadow: 0 0 0 3px rgba(255,79,123,.35); }
+
+.banner { position: absolute; left: 50%; top: 38%; transform: translate(-50%,-50%); padding: 10px 22px; border-radius: 12px; background: rgba(13,11,20,.78); border: 1px solid rgba(255,200,87,.5); font-size: 22px; font-weight: 700; letter-spacing: .12em; z-index: 6; pointer-events: none; text-shadow: 0 2px 0 #000; }
+
+.overlay { position: absolute; inset: 0; display: flex; align-items: flex-end; justify-content: center; padding: 18px 16px calc(22px + env(safe-area-inset-bottom)); background: linear-gradient(180deg, rgba(5,4,10,.15), rgba(5,4,10,.82)); z-index: 8; }
+.overlay[hidden] { display: none; }
+.panel { width: min(420px, 100%); padding: 18px 18px 16px; border-radius: 16px; background: rgba(18,15,28,.92); border: 1px solid rgba(246,236,214,.2); }
+.eyebrow { margin: 0 0 4px; font-size: 11px; letter-spacing: .22em; color: var(--mint); }
+.panel h1 { margin: 0 0 8px; font-size: 28px; }
+.panel p { margin: 0 0 10px; line-height: 1.6; font-size: 14px; }
+.keys { margin: 0 0 14px; padding-left: 18px; font-size: 13px; line-height: 1.7; color: rgba(246,236,214,.85); }
+#btn-start { width: 100%; padding: 12px; border: 0; border-radius: 12px; background: var(--neon); color: #fff; font-size: 17px; font-weight: 700; letter-spacing: .1em; cursor: pointer; }

@@ -20,5 +20,15 @@
       "persistentState",
       "styleGuide"
     ]
+  },
+  "demoTitle": "晚清：留洋千金模拟器",
+  "scaffold": {
+    "entry": "index.html",
+    "files": [
+      "index.html",
+      "card-adapter.js",
+      "card.manifest.json"
+    ],
+    "run": "直接打开 index.html，或用 card2game build 生成完整卡牌"
   }
 }

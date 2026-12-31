@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.2.0 · 2026-12-31
+
+Card2Game / DokiDeck 不只做文字 RPG：卡牌机制范例扩充为多品类库，每个范例都能生成可运行脚手架。
+
+- 新增范例 **双摇杆体素射击** `twin-stick-voxel-shooter`（示范：[邻居快跑！僵尸来了](https://luaproxy1993.github.io/zamn-voxel-90s/)）：微体素暴露面剔除 + 烘焙 AO、竖屏斜俯视镜头、WASD + 鼠标与手机浮动双摇杆、五波推进、四种敌人、救援邻居、受击顿帧 / 闪白 / 粒子 / 震屏、WebAudio 合成音效。
+- 新增范例 **3DGS 油画空间** `3dgs-oil-painting-world`（示范：[死亡岛 1883](https://luaproxy1993.github.io/isle-of-the-dead-3dgs/)）：Three.js + WebGL2 高斯笔触泼溅，可加载 `.splat` / 3DGS `.ply`，无资产时使用程序生成的分层笔触孤岛；乘舟导览、自由环绕、视角预设、故事热点与合成钟声、雾、浮尘、水面波光。
+- 五个范例都带可运行 `scaffold/`：`card2game templates scaffold <id> <目录>`（也兼容 `--out`）生成可直接试玩的静态页面，附 `GUIDE.md` 与 `card.manifest.json`（含可放进 deck.json 的 `deckCard`）。
+- 房车、营地、文字 RPG 范例补上可运行脚手架；房车与营地范例补充示范链接和双卡卡组链接 [雨夜房车与营地](https://doki-deck-nomad-camp.pages.dev/)。
+- 共用 `templates/shared/card-adapter.js`：共享账本读写、实体守恒查询、跨卡传送消息、`mount / resume / pause` 绑定。Three.js r174 随包放在 `templates/vendor/`，脚手架不依赖外网 CDN。
+- `templates show` 优先显示 `GUIDE.md`。
+- 测试从 31 项增加到 82 项，覆盖 5 个范例的脚手架生成、脚本语法、清单与卡组校验。
+
 ## 0.1.0 · 2026-12-31
 
 首个公开版本，随小红书「我做了个文游一键还原为完整游戏的东西！」发布。

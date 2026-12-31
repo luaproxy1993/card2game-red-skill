@@ -3,18 +3,20 @@ name: card2game
 description: >-
   Card2Game CLI · DokiDeck 心动卡组：把文游指令、.docx、SillyTavern 角色卡（PNG/JSON）或设定集
   变成可玩的游戏卡牌，按硬性质量门禁校验，导出单文件网页、短链或小红书小工具包；
-  提供卡牌机制范例（文字 RPG / 角色卡、NOMAD-09 房车陪伴、雨夜营地多 OC），
+  提供多品类卡牌机制范例库（文字 RPG / 角色卡、双摇杆体素射击、NOMAD-09 房车陪伴、雨夜营地多 OC、3DGS 油画空间），
+  每个范例都能用 templates scaffold 生成可运行脚手架，
   以及把多张卡牌串联成卡组（Deck）的组合规范。玩家可在线上 https://card2game.pages.dev 使用，
   也可在 Cursor、Claude Code、Codex 等 Code Agent 或小红书 Red Skill 中使用。
   Use when the user wants to turn a text-game prompt, docx, or character card into a playable game,
   validate a generated game, pick a card mechanic template, or compose cards into a deck.
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 # Card2Game CLI · DokiDeck 心动卡组
 
 Card2Game 是「卡牌创建机」：丢进文游指令或角色卡，得到一张完整可玩的游戏卡牌。
+Card2Game / DokiDeck **不只做文字 RPG**：它是一个持续扩充的多品类卡牌机制库——文字 RPG、双摇杆体素射击、3D 场景陪伴、多 OC 空间、3DGS 油画空间——每张卡都能单独玩，也能串进同一个卡组（Deck）。
 DokiDeck 是「牌组创建机」的构想：把几张独立卡牌有机串联，组成玩家自己的游戏卡组。
 本 Skill 会持续更新，更新方法见 [docs/UPDATING.md](docs/UPDATING.md)，变更见 [CHANGELOG.md](CHANGELOG.md)。
 
@@ -76,21 +78,36 @@ DokiDeck 是「牌组创建机」的构想：把几张独立卡牌有机串联�
 - 台词不复述环境、不写舞台说明；画面和动作放在旁白里。
 - 选项写成玩家会做的动作或会说的话，彼此方向不同。
 
-## 四、卡牌机制范例
+## 四、卡牌机制范例（多品类）
 
 ```bash
 card2game templates
-card2game templates show nomad-09-rv-companion
+card2game templates show twin-stick-voxel-shooter
+card2game templates scaffold 3dgs-oil-painting-world cards/my-isle
 card2game templates scaffold rainy-camp-multi-oc --out cards/camp
 ```
 
-| id | 范例 | 类型 |
-|---|---|---|
-| `text-rpg-character-card` | 文字 RPG / 角色卡（Card2Game 默认） | text-rpg |
-| `nomad-09-rv-companion` | NOMAD-09 房车陪伴（8 舱室 2D 动态循环） | video-loop-2d |
-| `rainy-camp-multi-oc` | 雨夜营地 · 多 OC（3D 实时场景） | realtime-3d |
+| id | 范例 | 类型 | 示范作品 |
+|---|---|---|---|
+| `text-rpg-character-card` | 文字 RPG / 角色卡（Card2Game 默认） | text-rpg | [晚清：留洋千金模拟器](https://card2game.pages.dev/?g=j2d9sehb) |
+| `twin-stick-voxel-shooter` | 双摇杆体素射击 | arcade | [邻居快跑！僵尸来了](https://luaproxy1993.github.io/zamn-voxel-90s/) |
+| `nomad-09-rv-companion` | NOMAD-09 房车陪伴（8 舱室 2D 动态循环） | video-loop-2d | [房车模拟器（极简版）](https://nomad-warm-rv.pages.dev/) |
+| `rainy-camp-multi-oc` | 雨夜营地 · 多 OC（3D 实时场景） | realtime-3d | [把 OC 们放进营地！](https://doki-rainy-camp.pages.dev/) |
+| `3dgs-oil-painting-world` | 3DGS 油画空间 | realtime-3d | [死亡岛 1883](https://luaproxy1993.github.io/isle-of-the-dead-3dgs/) |
 
-新增范例：在 `templates/cards/<id>/` 放 `template.json` 和 `README.md` 即可被 `templates` 列出。
+房车与营地串成的双卡卡组示范：[雨夜房车与营地](https://doki-deck-nomad-camp.pages.dev/)。
+
+### 用脚手架做一张非文字卡
+
+1. `card2game templates show <id>` 读该品类的机制说明（`GUIDE.md`）：美术路线、操作、镜头、竖屏适配、打击感或氛围、卡组接口。
+2. `card2game templates scaffold <id> <目录>` 生成可运行脚手架。输出目录里有 `index.html`、脚本、`GUIDE.md`、`card.manifest.json`，用到 Three.js 的范例会带上 `vendor/`（无需 npm install，也不依赖外网 CDN）。
+3. 本地试玩：`cd <目录> && python3 -m http.server 8000`，浏览器打开 http://localhost:8000 。直接双击 HTML 会被浏览器的模块跨域限制拦住。
+4. 按用户的题材改造：换配色、角色、敌人、热点故事、场景；保留该品类的操作手感和竖屏规则。
+5. 交付前实际玩一遍，确认电脑和手机竖屏都能操作，控制条在底部，顶部没有常驻 HUD。
+
+每张脚手架卡都实现 `window.Card2GameCard = { mount, resume, pause }`，并通过 `localStorage['dokideck:shared-ledger']` 读写共享账本；`card.manifest.json` 里的 `deckCard` 可以直接放进 deck.json 的 `cards[]`。
+
+新增范例：在 `templates/cards/<id>/` 放 `template.json`、`README.md`（或 `GUIDE.md`），可选 `scaffold/` 目录，即可被 `templates` 列出并用 `scaffold` 生成。
 
 ## 五、把卡牌串联成卡组（Deck）
 

@@ -16,3 +16,19 @@
 - 生命周期：`mount / resume / pause`；pause 时暂停渲染循环。
 - 空间门禁：2D 纸片立绘只放在可站立平面；跟拍机位接近平视中景，避免高角度俯拍暴露纸片感。
 - 音频：雨声、篝火和 BGM 由宿主托管。
+
+## 可运行脚手架（v0.2.0）
+
+```bash
+card2game templates scaffold rainy-camp-multi-oc cards/my-camp
+cd cards/my-camp && python3 -m http.server 8000
+```
+
+- Three.js 实时雨夜营地：湿草地雨圈、尖顶主帐、原木吧台、篝火与火光闪动、松林、雨线，草坪上停着一辆亮着暖窗的房车。
+- 三位 OC（小满、老周、阿澈）以纸片立绘站在各自区域；可换成自己的透明 PNG。
+- 底部区域按钮在尖顶主帐、原木吧台、狩猎帐、房车草坪之间切换，机位是接近平视的中景。
+- 点击 OC 弹出对话气泡，有机会接起共享账本里其他卡最近发生的事；账本里已经去了别的卡的角色不会在营地出现（实体守恒）。
+- 点击草坪上的房车或底部「去房车」发出跨卡传送请求（`rv_lawn` → `rv07_airlock`）。
+- Three.js 已放在 `vendor/`；`card.manifest.json` 里的 `deckCard` 可直接放进 deck.json。
+
+双卡串联成品：[房车露营模拟器 / 雨夜房车与营地](https://doki-deck-nomad-camp.pages.dev/)。

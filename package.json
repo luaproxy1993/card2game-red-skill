@@ -1,7 +1,7 @@
 {
   "name": "card2game-red-skill",
-  "version": "0.1.0",
-  "description": "Card2Game CLI · DokiDeck 心动卡组 Red Skill：把文游指令、.docx、角色卡变成可玩卡牌，并串联成卡组。Use online at https://card2game.pages.dev or inside your Code Agent.",
+  "version": "0.2.0",
+  "description": "Card2Game CLI · DokiDeck 心动卡组 Red Skill：多品类卡牌机制库（文字 RPG、双摇杆体素射击、房车陪伴、多 OC 营地、3DGS 油画空间），把文游、角色卡变成可玩卡牌并串联成卡组。Use online at https://card2game.pages.dev or inside your Code Agent.",
   "type": "module",
   "bin": {
     "card2game": "bin/card2game.mjs"
@@ -40,6 +40,10 @@
     "red-skill",
     "xiaohongshu",
     "text-game",
-    "agent-skill"
+    "agent-skill",
+    "threejs",
+    "twin-stick",
+    "3dgs",
+    "deck"
   ]
 }

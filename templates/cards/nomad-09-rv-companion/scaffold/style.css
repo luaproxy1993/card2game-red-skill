@@ -1,0 +1,24 @@
+/* 房车陪伴脚手架：全屏动态循环 + 横向惯性拖屏 + 底部舱室条；竖屏顶部零常驻 HUD */
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #0c0a09; color: #f7ecd9; font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; }
+#stage { position: fixed; inset: 0; overflow: hidden; touch-action: none; cursor: grab; }
+#stage.dragging { cursor: grabbing; }
+#panorama { position: absolute; top: 0; bottom: 0; left: 0; will-change: transform; }
+.loop { position: absolute; top: 0; height: 100%; width: 100%; object-fit: cover; display: block; }
+video.loop { opacity: 0; transition: opacity .6s; }
+video.loop.on { opacity: 1; }
+#foreground-mask { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+#room-name { position: absolute; left: 50%; bottom: calc(76px + env(safe-area-inset-bottom)); transform: translateX(-50%); padding: 4px 14px; border-radius: 999px; background: rgba(12,10,9,.45); font-size: 13px; letter-spacing: .2em; pointer-events: none; }
+#dock { position: absolute; left: 50%; bottom: calc(14px + env(safe-area-inset-bottom)); transform: translateX(-50%); display: flex; align-items: center; gap: 6px; padding: 6px; border-radius: 999px; background: rgba(20,15,12,.62); border: 1px solid rgba(247,236,217,.16); backdrop-filter: blur(8px); max-width: 96vw; }
+#dock button { border: 0; background: rgba(255,255,255,.07); color: #f7ecd9; border-radius: 999px; min-width: 32px; height: 32px; padding: 0 10px; font: inherit; font-size: 13px; cursor: pointer; white-space: nowrap; }
+#rooms { display: flex; gap: 4px; overflow-x: auto; max-width: 56vw; scrollbar-width: none; }
+#rooms button.active { background: #e9b872; color: #2a1c10; }
+#btn-portal { background: #c8743a !important; }
+.hotspot { position: absolute; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%; border: 1.5px solid rgba(255,214,140,.9); background: radial-gradient(circle, rgba(255,220,150,.55), rgba(255,200,120,.08) 60%, transparent 72%); animation: breathe 2.8s ease-in-out infinite; cursor: pointer; padding: 0; }
+@keyframes breathe { 0%,100% { transform: scale(.88); opacity: .75; } 50% { transform: scale(1.08); opacity: 1; } }
+#dialogue { position: absolute; left: 50%; bottom: calc(112px + env(safe-area-inset-bottom)); transform: translateX(-50%); width: min(460px, 90vw); padding: 12px 16px; border-radius: 14px; background: rgba(24,17,12,.86); border: 1px solid rgba(233,184,114,.35); line-height: 1.7; font-size: 15px; }
+#dialogue b { color: #e9b872; margin-right: 8px; }
+#visitor { position: absolute; bottom: 12%; width: 18%; transition: opacity .5s; }
+.visitor-figure { width: 100%; aspect-ratio: 3/5; border-radius: 40% 40% 12% 12%; background: linear-gradient(180deg, #f3d7bf 0 22%, #7d9cc4 22% 70%, #3b4258 70%); box-shadow: 0 10px 30px rgba(0,0,0,.35); }
+.visitor-bubble { position: absolute; left: 105%; top: 8%; width: max-content; max-width: 180px; padding: 6px 10px; border-radius: 10px; background: rgba(255,250,240,.92); color: #2a1c10; font-size: 13px; }
+body.landscape-rotated #stage { inset: auto; width: 100vh; height: 100vw; left: 50%; top: 50%; transform: translate(-50%, -50%) rotate(90deg); }

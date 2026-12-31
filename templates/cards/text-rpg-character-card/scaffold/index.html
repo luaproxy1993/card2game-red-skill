@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>文字 RPG 卡牌脚手架（Card2Game 范例）</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; background: #14110e; color: #f1e7d3; font-family: "Songti SC", "Noto Serif SC", Georgia, serif; display: flex; justify-content: center; }
+  main { width: min(560px, 100%); padding: 18px 16px 28px; }
+  h1 { font-size: 24px; margin: 6px 0 2px; }
+  .time { color: #d8b46a; font-size: 13px; letter-spacing: .15em; }
+  .stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px 14px; margin: 14px 0; font-size: 14px; }
+  .stats div { display: flex; justify-content: space-between; border-bottom: 1px dashed rgba(241,231,211,.18); padding-bottom: 3px; }
+  #log p { line-height: 1.85; margin: 0 0 12px; }
+  #log .say { color: #f6d79a; }
+  #choices { display: grid; gap: 8px; margin-top: 10px; }
+  #choices button { text-align: left; padding: 12px 14px; border-radius: 12px; border: 1px solid rgba(216,180,106,.4); background: rgba(255,255,255,.04); color: inherit; font: inherit; font-size: 15px; cursor: pointer; }
+  #choices button small { display: block; color: #bfae8c; margin-top: 3px; }
+  .ending { padding: 14px; border-radius: 12px; background: rgba(216,180,106,.12); border: 1px solid rgba(216,180,106,.5); }
+  .note { margin-top: 22px; font-size: 13px; line-height: 1.7; color: #bfae8c; }
+  code { color: #f6d79a; }
+</style>
+</head>
+<body>
+<main>
+  <div class="time" id="time"></div>
+  <h1 id="title"></h1>
+  <div class="stats" id="stats"></div>
+  <div id="log"></div>
+  <div id="choices"></div>
+  <p class="note">这是一张可以离线直接玩的文字 RPG 骨架，用来看清数值、时间、选项和结局的结构。要还原你自己的文游或角色卡，请运行：<br><code>card2game build 我的文游.docx --out cards/my-text-rpg</code></p>
+</main>
+<script src="./card-adapter.js"></script>
+<script>
+(function () {
+  // 迷你文字 RPG：数值、时间推进、选项代价、结局。把 STORY 换成自己的内容即可。
+  const STORY = {
+    title: '雨夜驿站',
+    stats: { '体力': 6, '盘缠': 8, '人情': 2, '线索': 0 },
+    nodes: {
+      start: { time: '第一夜 · 戌时', text: '雨下了一整天，你在山道尽头看见一间亮着灯的驿站。门口的伙计抱着胳膊看你。', choices: [
+        { label: '掏钱住上房', hint: '盘缠 -3 · 体力 +2', need: ['盘缠', 3], effect: { '盘缠': -3, '体力': 2 }, next: 'room' },
+        { label: '问问能不能在柴房凑合一晚', hint: '人情 -1 · 体力 +1', effect: { '人情': -1, '体力': 1 }, next: 'shed' },
+        { label: '先去灶边烤火，听听客人聊什么', hint: '线索 +1', effect: { '线索': 1 }, next: 'hearth' },
+      ] },
+      room: { time: '第一夜 · 亥时', text: '上房的被子是干的。你刚躺下，就听见隔壁有人压低声音提到一批失踪的货。', choices: [
+        { label: '贴着墙听下去', hint: '线索 +2 · 体力 -1', effect: { '线索': 2, '体力': -1 }, next: 'dawn' },
+        { label: '不管了，好好睡一觉', hint: '体力 +3', effect: { '体力': 3 }, next: 'dawn' },
+      ] },
+      shed: { time: '第一夜 · 亥时', text: '柴房漏风，你把外套裹紧。半夜伙计送来一碗姜汤，说看你淋得太惨。', choices: [
+        { label: '道谢，顺便问问山里的路', hint: '人情 +2 · 线索 +1', effect: { '人情': 2, '线索': 1 }, next: 'dawn' },
+        { label: '喝完就睡', hint: '体力 +2', effect: { '体力': 2 }, next: 'dawn' },
+      ] },
+      hearth: { time: '第一夜 · 亥时', text: '灶边坐着两个镖师，正抱怨这几天山道上总有人盯梢。其中一个抬头看了你一眼。', choices: [
+        { label: '请他们喝一壶热酒', hint: '盘缠 -2 · 人情 +2 · 线索 +1', need: ['盘缠', 2], effect: { '盘缠': -2, '人情': 2, '线索': 1 }, next: 'dawn' },
+        { label: '装作没听见，烤干衣服就走', hint: '体力 +1', effect: { '体力': 1 }, next: 'dawn' },
+      ] },
+    },
+    endings: [
+      { when: (s) => s['线索'] >= 3, title: '结局 · 顺藤摸瓜', text: '你把听到的细节拼在一起，天亮前已经知道该往哪儿追。' },
+      { when: (s) => s['人情'] >= 4, title: '结局 · 驿站故人', text: '伙计和镖师都记下了你的好，临走塞给你一张画着近路的草图。' },
+      { when: () => true, title: '结局 · 雨停出发', text: '一夜过去，雨停了。你背上包袱，继续赶路。' },
+    ],
+  };
+  const stats = { ...STORY.stats };
+  const $ = (id) => document.getElementById(id);
+  $('title').textContent = STORY.title;
+  function renderStats() { $('stats').innerHTML = Object.entries(stats).map(([k, v]) => '<div><span>' + k + '</span><b>' + v + '</b></div>').join(''); }
+  function log(text, cls) { const p = document.createElement('p'); p.textContent = text; if (cls) p.className = cls; $('log').appendChild(p); }
+  function show(id) {
+    const n = STORY.nodes[id];
+    $('time').textContent = n.time;
+    log(n.text);
+    $('choices').innerHTML = '';
+    n.choices.forEach((c) => {
+      const b = document.createElement('button');
+      const blocked = c.need && stats[c.need[0]] < c.need[1];
+      b.innerHTML = c.label + '<small>' + c.hint + (blocked ? '（' + c.need[0] + '不够）' : '') + '</small>';
+      b.disabled = !!blocked; b.style.opacity = blocked ? .45 : 1;
+      b.addEventListener('click', () => {
+        Object.entries(c.effect || {}).forEach(([k, v]) => { stats[k] = (stats[k] || 0) + v; });
+        log('你' + c.label + '。', 'say');
+        renderStats();
+        if (c.next === 'dawn') finish(); else show(c.next);
+      });
+      $('choices').appendChild(b);
+    });
+    renderStats();
+  }
+  function finish() {
+    $('time').textContent = '第二日 · 卯时';
+    const e = STORY.endings.find((x) => x.when(stats));
+    const d = document.createElement('div'); d.className = 'ending'; d.innerHTML = '<b>' + e.title + '</b><p>' + e.text + '</p>';
+    $('log').appendChild(d);
+    $('choices').innerHTML = '';
+    window.Card2GameDeck.event('text-rpg', STORY.title + '：' + e.title);
+    const again = document.createElement('button'); again.textContent = '再玩一次'; again.addEventListener('click', () => location.reload());
+    $('choices').appendChild(again);
+  }
+  show('start');
+  window.Card2GameDeck.bindLifecycle({ id: 'text-rpg', mount() {}, pause() {}, resume() {} });
+})();
+</script>
+</body>
+</html>

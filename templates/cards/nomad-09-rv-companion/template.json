@@ -18,5 +18,19 @@
       "rv08_lounge"
     ],
     "repo": "https://github.com/luaproxy1993/nomad-warm-rv"
+  },
+  "demoTitle": "房车模拟器（极简版）",
+  "deckDemo": "https://doki-deck-nomad-camp.pages.dev/",
+  "deckDemoTitle": "雨夜房车与营地（双卡卡组）",
+  "scaffold": {
+    "entry": "index.html",
+    "files": [
+      "index.html",
+      "style.css",
+      "rv.js",
+      "card-adapter.js",
+      "card.manifest.json"
+    ],
+    "run": "python3 -m http.server 8000  然后打开 http://localhost:8000"
   }
 }

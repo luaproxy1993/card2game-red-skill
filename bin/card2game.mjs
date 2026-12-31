@@ -67,7 +67,7 @@ const HELP = `Card2Game CLI · DokiDeck 心动卡组  v${VERSION}
   card2game validate <game.json|dir> [options]
   card2game export <game.json|dir> [--format html|xhs|c2g] [--out path]
   card2game publish <game.json|dir> [--base URL]
-  card2game templates [list] | templates show <id> | templates scaffold <id> [--out dir]
+  card2game templates [list] | templates show <id> | templates scaffold <id> [dir] [--out dir] [--force]
   card2game deck init [dir] [--example nomad-rainy-camp] [--cards a,b] [--title 名称] [--force]
   card2game deck validate <deck.json|dir> [--strict]
   card2game pixverse [...gen-pixverse 参数]           单独生成动态素材（见 scripts/gen-pixverse.mjs --help）
@@ -433,22 +433,50 @@ function cmdTemplates(opts) {
       console.log(`  ${t.summary}`);
       console.log(`  类型：${t.genre}  状态：${t.status}${t.demo ? "  示范：" + t.demo : ""}`);
     }
-    console.log(`\n查看：card2game templates show <id>    生成脚手架：card2game templates scaffold <id> [--out dir]`);
+    console.log(`\n查看：card2game templates show <id>    生成脚手架：card2game templates scaffold <id> [dir] [--out dir] [--force]`);
     return;
   }
   const id = opts._[2];
   const t = all.find((x) => x.id === id);
   if (!t) fail(`没有这个范例：${id || "(未指定)"}。可用：${all.map((x) => x.id).join(", ")}`);
   if (sub === "show") {
-    console.log(fs.readFileSync(path.join(t.dir, "README.md"), "utf8"));
+    const guide = path.join(t.dir, "GUIDE.md");
+    console.log(fs.readFileSync(fs.existsSync(guide) ? guide : path.join(t.dir, "README.md"), "utf8"));
     return;
   }
   if (sub === "scaffold") {
-    const out = path.resolve(typeof opts.out === "string" ? opts.out : path.join("cards", t.id));
-    if (fs.existsSync(out) && fs.readdirSync(out).length && !opts.force) fail(`${out} 已存在且不为空，加 --force 覆盖或换 --out`);
+    // 支持 templates scaffold <id> <dir> 与 templates scaffold <id> --out <dir>
+    const positional = typeof opts._[3] === "string" ? opts._[3] : null;
+    const out = path.resolve(typeof opts.out === "string" ? opts.out : positional || path.join("cards", t.id));
+    if (fs.existsSync(out) && fs.readdirSync(out).length && !opts.force) fail(` + out + ` + " 已存在且不为空，加 --force 覆盖或换一个目录");
     fs.mkdirSync(out, { recursive: true });
-    for (const f of fs.readdirSync(t.dir)) fs.cpSync(path.join(t.dir, f), path.join(out, f), { recursive: true });
-    console.log(`✓ 已生成卡牌脚手架：${out}`);
+    const scaffoldDir = path.join(t.dir, "scaffold");
+    const copied = [];
+    if (fs.existsSync(scaffoldDir)) {
+      // 可运行脚手架：scaffold/ 内容放在输出根目录，说明文档一并带上
+      const scaffoldFiles = fs.readdirSync(scaffoldDir);
+      for (const f of scaffoldFiles) { fs.cpSync(path.join(scaffoldDir, f), path.join(out, f), { recursive: true }); copied.push(f); }
+      for (const f of ["template.json", "GUIDE.md", "README.md"]) {
+        if (fs.existsSync(path.join(t.dir, f)) && !fs.existsSync(path.join(out, f))) { fs.cpSync(path.join(t.dir, f), path.join(out, f)); copied.push(f); }
+      }
+      const textFiles = scaffoldFiles.filter((f) => /\.(js|html)$/.test(f)).map((f) => fs.readFileSync(path.join(scaffoldDir, f), "utf8"));
+      const shared = path.join(ROOT, "templates", "shared");
+      if (textFiles.some((c) => c.includes("card-adapter.js")) && fs.existsSync(shared)) for (const f of fs.readdirSync(shared)) { fs.cpSync(path.join(shared, f), path.join(out, f)); copied.push(f); }
+      const vendor = path.join(ROOT, "templates", "vendor");
+      if (textFiles.some((c) => c.includes("./vendor/three")) && fs.existsSync(vendor)) { fs.cpSync(vendor, path.join(out, "vendor"), { recursive: true }); copied.push("vendor/"); }
+    } else {
+      for (const f of fs.readdirSync(t.dir)) { fs.cpSync(path.join(t.dir, f), path.join(out, f), { recursive: true }); copied.push(f); }
+    }
+    console.log("✓ 已生成卡牌脚手架：" + out);
+    console.log("  范例：" + t.name + "（" + t.id + "）" + (t.demo ? "  示范：" + t.demo : ""));
+    console.log("  文件：" + copied.sort().join(", "));
+    if (fs.existsSync(path.join(out, "index.html"))) {
+      console.log("\n本地试玩：");
+      console.log("  cd " + (path.relative(process.cwd(), out) || "."));
+      console.log("  python3 -m http.server 8000   # 然后打开 http://localhost:8000");
+      if (fs.existsSync(path.join(out, "card.manifest.json"))) console.log("  卡组清单：card.manifest.json（其中 deckCard 可直接放进 deck.json 的 cards[]）");
+    }
+    if (t.id === "text-rpg-character-card") console.log("\n还原自己的文游 / 角色卡：card2game build 我的文游.docx --out cards/my-text-rpg");
     return;
   }
   fail(`未知 templates 子命令：${sub}`);

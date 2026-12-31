@@ -1,0 +1,127 @@
+{
+  "schema": "dokideck-card/1",
+  "id": "rv",
+  "title": "NOMAD-09 · 暖光高科技房车",
+  "template": "nomad-09-rv-companion",
+  "genre": "video-loop-2d",
+  "entry": "index.html",
+  "runtime": "原生 HTML / Canvas / video",
+  "lifecycle": [
+    "mount",
+    "resume",
+    "pause"
+  ],
+  "standalone": true,
+  "lazyLoad": false,
+  "zones": [
+    {
+      "id": "rv01_cockpit",
+      "name": "驾驶舱"
+    },
+    {
+      "id": "rv02_kitchen",
+      "name": "小厨房"
+    },
+    {
+      "id": "rv03_desk",
+      "name": "双屏工位"
+    },
+    {
+      "id": "rv04_bedroom",
+      "name": "卧室"
+    },
+    {
+      "id": "rv05_shower",
+      "name": "淋浴间"
+    },
+    {
+      "id": "rv06_storage",
+      "name": "储物舱"
+    },
+    {
+      "id": "rv07_airlock",
+      "name": "玄关"
+    },
+    {
+      "id": "rv08_lounge",
+      "name": "观景卡座"
+    }
+  ],
+  "portals": [
+    {
+      "id": "rv-airlock-to-camp",
+      "from": {
+        "card": "rv",
+        "zone": "rv07_airlock"
+      },
+      "to": {
+        "card": "camp",
+        "zone": "rv_lawn"
+      },
+      "trigger": "玄关推门 / 底部「推门去营地」"
+    }
+  ],
+  "ledger": {
+    "writes": [
+      "resources.food",
+      "resources.coffee",
+      "resources.catMood",
+      "resources.radioStation",
+      "recentEvents"
+    ],
+    "reads": [
+      "npcLocations"
+    ]
+  },
+  "deckCard": {
+    "id": "rv",
+    "title": "NOMAD-09 · 暖光高科技房车",
+    "template": "nomad-09-rv-companion",
+    "genre": "video-loop-2d",
+    "source": {
+      "playUrl": "https://nomad-warm-rv.pages.dev/",
+      "path": "."
+    },
+    "lifecycle": [
+      "mount",
+      "resume",
+      "pause"
+    ],
+    "standalone": true,
+    "lazyLoad": false,
+    "zones": [
+      {
+        "id": "rv01_cockpit",
+        "name": "驾驶舱"
+      },
+      {
+        "id": "rv02_kitchen",
+        "name": "小厨房"
+      },
+      {
+        "id": "rv03_desk",
+        "name": "双屏工位"
+      },
+      {
+        "id": "rv04_bedroom",
+        "name": "卧室"
+      },
+      {
+        "id": "rv05_shower",
+        "name": "淋浴间"
+      },
+      {
+        "id": "rv06_storage",
+        "name": "储物舱"
+      },
+      {
+        "id": "rv07_airlock",
+        "name": "玄关"
+      },
+      {
+        "id": "rv08_lounge",
+        "name": "观景卡座"
+      }
+    ]
+  }
+}

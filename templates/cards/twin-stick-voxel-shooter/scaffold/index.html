@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>街区守卫 · 双摇杆体素射击（Card2Game 范例）</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="game"></canvas>
+
+  <!-- 底部停靠的状态条：竖屏顶部保持零常驻 HUD -->
+  <div id="hud">
+    <div class="hud-row">
+      <span class="hp"><i id="hp-fill"></i></span>
+      <span id="wave-label">第 1 波</span>
+      <span id="score-label">0 分</span>
+      <button id="btn-pause" type="button" aria-label="暂停">❚❚</button>
+      <button id="btn-mute" type="button" aria-label="声音">♪</button>
+    </div>
+  </div>
+
+  <div id="stick-move" class="stick"><div class="knob"></div></div>
+  <div id="stick-aim" class="stick aim"><div class="knob"></div></div>
+
+  <div id="banner" class="banner" hidden></div>
+
+  <div id="overlay" class="overlay">
+    <div class="panel">
+      <p class="eyebrow">TWIN-STICK · MICRO VOXEL</p>
+      <h1 id="overlay-title">街区守卫</h1>
+      <p id="overlay-text">邻居们都被困在街区里了，把一波波怪物挡回去，救出被困的邻居。</p>
+      <ul class="keys">
+        <li><b>电脑</b> WASD / 方向键移动 · 鼠标瞄准 · 按住左键或空格射击 · P 暂停</li>
+        <li><b>手机</b> 左半屏按住拖动 = 移动摇杆 · 右半屏按住拖动 = 瞄准并射击</li>
+      </ul>
+      <button id="btn-start" type="button">开始守卫</button>
+    </div>
+  </div>
+</div>
+<script type="module" src="./game.js"></script>
+</body>
+</html>
